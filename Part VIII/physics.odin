@@ -55,6 +55,7 @@ ApplyGravity :: proc(model: ^Model, models: []Model, deltaTime: f32) {
                         ApplyTipping(model, probe.contactPoint, overhang)
                     }
                 }
+                break
             }
             if HasSphereCollider(model) && Vector3DotProduct(probe.normal, WORLD_UP) < -1e-3 {
                 ApplySphereTipping(model, probe.normal, deltaTime)
